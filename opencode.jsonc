@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6.1-sol",
+  "default_agent": "maestro",
+  "snapshots": true,
+  "formatter": true,
+  "update": "auto",
+  "commands": {
+
+  },
+  "experimental": {
+    "todo": true,
+    "background_compaction": true,
+  },
+  "warming": {
+    "prompt": "Do not perform any work. Reply with exactly: OK",
+    "interval": "auto",
+    "duration": "30 minutes"
+  },
+  "worktree": {
+    "directory": "../worktrees"
+  },
+  "instructions": [
+    ".opencode/secondbrain/index.md"
+  ],
+  "agents": {
+    "build": {
+      "mode": "all"
+    },
+    "plan": {
+      "mode": "all"
+    },
+    "maestro": {
+      "description": "Code Orchestrator - coordinates, delegates, synthesizes",
+      "mode": "primary",
+      "system": "{file:~/.config/opencode/agent/oscar.md}"
+    },
+    "ren": {
+      "description": "Research Orchestrator - coordinates, delegates, synthesizes",
+      "mode": "primary",
+      "system": "{file:~/.config/opencode/agent/ren.md}"
+    },
+    "jal": {
+      "description": "Researcher + Planner - deep analysis, actionable plans",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/jal.md}"
+    },
+    "arthur": {
+      "description": "Implementor - writes code, runs tests, git operations",
+      "mode": "subagent", 
+      "system": "{file:~/.config/opencode/agent/arthur.md}"
+    },
+    "puck": {
+      "description": "Truth-Teller (code) - challenges assumptions",
+      "mode": "all",
+      "model": "zen/claude-opus-4-5",
+      "system": "{file:~/.config/opencode/agent/puck.md}"
+    },
+    "yorick": {
+      "description": "Truth-Teller (research) - challenges assumptions",
+      "mode": "all",
+      "system": "{file:~/.config/opencode/agent/yorick.md}"
+    },
+    "reed": {
+      "description": "",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/.md}"
+    },
+    "pi": {
+      "description": "",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/.md}"
+    },
+    "amir": {
+      "description": "",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/.md}"
+    },
+    "janus": {
+      "description": "",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/.md}"
+    },
+    "zeth": {
+      "description": "",
+      "mode": "subagent",
+      "system": "{file:~/.config/opencode/agent/.md}"
+    },
+    
+  }
+}
