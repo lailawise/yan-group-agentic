@@ -1,0 +1,1 @@
+Output $1 for agent $2 to the user. <!---context,trajectory,ambiguity --->
