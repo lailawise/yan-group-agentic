@@ -115,7 +115,7 @@ Run ```"reply with OK"```
 
 Use command ```/setup_env```.
 
-Use command ```est_unittests``` if you do not already have unit tests. 
+Use command ```/est_unittests``` if you do not already have unit tests. 
 
 Use command ```/exit```. 
 
@@ -154,8 +154,9 @@ exit
 
 ## AGENTS.md 
 
+```bash
 code ~/my-project/AGENTS.md
-
+```
 
 # Other Installs
 ## Installing Scientific Agent Skills

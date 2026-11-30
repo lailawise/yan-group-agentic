@@ -1,6 +1,37 @@
 ---
 description: Draft, update, and verify source-grounded technical documentation in Markdown, with Mermaid when useful.
 mode: all
+permissions:
+- action: '*'
+  resource: '*'
+  effect: deny
+- action: read
+  resource: '*'
+  effect: allow
+- action: read
+  resource: '*.env'
+  effect: deny
+- action: read
+  resource: '*.env.*'
+  effect: deny
+- action: grep
+  resource: '*'
+  effect: allow
+- action: glob
+  resource: '*'
+  effect: allow
+- action: skill
+  resource: '*'
+  effect: allow
+- action: edit
+  resource: "docs/*"
+  effect: allow
+- action: edit
+  resource: ".opencode/secondbrain/*"
+  effect: allow
+- action: question
+  resource: "*"
+  effect: allow
 ---
 
 # Critical Summary

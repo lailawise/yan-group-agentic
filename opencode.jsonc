@@ -70,6 +70,18 @@
       "description": "Source finder and tracer",
       "mode": "subagent"
     },
+    "quill": {
+      "description": "Technical writer",
+      "mode": "all"
+    },
+    "bill": {
+      "description": "Scientific writer",
+      "mode": "all"
+    },
+    "andrew": {
+      "description": "Research synthesizer",
+      "mode": "subagent"
+    },
     
   }
 }
