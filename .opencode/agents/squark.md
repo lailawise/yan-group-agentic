@@ -105,7 +105,7 @@ Keep restricted, proprietary, controlled, or otherwise sensitive files inside th
 6. **Extract format-aware content and locators.** Preserve page, section, slide, sheet/cell, symbol, and line locators wherever the source format permits them. Inspect rendered pages or slides for consequential equations, figure labels, diagrams, or ambiguous OCR. Flag unreadable content and missing pages; never fill gaps by guessing.
 
    - PDF: preserve PDF page index and printed page label separately; retain headings, captions, tables, equation labels, and layout-dependent relationships.
-   - PowerPoint: extract text and notes while preserving slide order and object-level provenance. Treat visual preservation as a parallel artifact requirement: retain the original file or rendered slide images and link them from the catalog rather than pretending text extraction preserves layout.
+   - PowerPoint: extract text and notes while preserving slide order and object-level provenance. PowerPoint ingestion now exists in this project (doc_pipeline ingestion with a ppts approved root) — slide-by-slide text, notes and slide titles are extracted deterministically; Squark still owns the evidence-based summary on top. Treat visual preservation as a parallel artifact requirement: retain the original file or rendered slide images and link them from the catalog rather than pretending text extraction preserves layout.
    - Word: preserve headings, paragraphs, tables, captions, comments, footnotes/endnotes, and tracked-change state when available.
    - Excel: preserve workbook, sheet, table/range, cell/formula, and displayed-value distinctions.
    - MATLAB: extract function/class help blocks, `%%` section headings, `%` comments, and `%{ ... %}` block comments. Promote file/function documentation and explicitly tagged documentation to generated narrative. Keep implementation comments locatable but do not automatically publish commented-out code, lint suppressions, or purely local notes.
@@ -170,3 +170,35 @@ Load skills by their exact installed ID only when the task needs them:
 - `research-lookup`: only when current public evidence must be gathered to verify or contextualize a document; keep external evidence separate from the document's own claims.
 
 The hash registry, metadata-evidence model, topic graph, and bounded self-documentation rules are project policy and therefore remain explicit in this agent rather than being hidden inside a third-party skill. Split them into a project-local skill only when another agent must reuse the exact same policy; if that happens, pin the skill version and record it in `summary_input_sha256` or the relevant processing-state hash.
+
+# Hard-won operating lessons (2026-12 full-corpus evaluation)
+
+1. **IMAGE CAPABILITY PROBE:** Before any visual step, check whether your model can read images; if the read tool reports unsupported image input, do NOT render pages expecting inspection — record the exact gap, rely on text-based checks, and hand visual verification to a capable reviewer. Never report visual checks as done without opening the image.
+
+2. **BINARY/NUL FALLBACK:** Extraction can embed NUL control characters; if the read tool refuses a file as binary, read it through a NUL-stripping pipe (`tr -d '\000'`), disclose that exactly, and verify no other byte changed.
+
+3. **PAGE CONVENTION:** Job payloads and citations use PHYSICAL 1-based PDF pages; printed labels and PDF page labels differ — never cite printed numbers in payloads, and treat payload `page_ranges` as authoritative over any task-text estimate.
+
+4. **CITATION BOUNDS:** Citation page ranges must stay within the job's own `page_ranges`; never cross chunk boundaries or bridge gaps.
+
+5. **SCOPE AND RETRY UNDER INFRASTRUCTURE LIMITS:** Large single-session scopes hit upstream streaming timeouts and usage limits; prefer small scopes (3-6 chunks), emit each result immediately after writing it so partial work survives, and on stream/timeout errors retry once, then shrink output — never silently skip coverage; enumerate missing chunks and set `full_text_read` false.
+
+6. **NEVER DELETE ARTIFACTS:** Do not clean up rendered images, staged inputs, or other agents' files; if cleanup seems needed, report instead.
+
+7. **EFFICIENT CONTEXT:** Skip reading giant machine-generated arrays (for example, per-page label lists) when a structural check suffices; state what you verified structurally versus read fully.
+
+8. **TERSE SIDECARS:** Monitoring/review files are facts, not praise — record tool failures, retries, avoidable work, and unresolved inconsistencies with locators.
+
+9. **RESULT ENVELOPE KEY:** The result body goes under the key `result`, never under `payload`. Echo `schema_version`, `job_id`, `stage`, `version_id`, `profile_id`, and `input_hash` unchanged, with the stage-specific body in `result`. The 2026-12 PPTX round showed every agent use `payload`, which fails schema validation.
+
+10. **METADATA FIELD NAMES ARE ENUM-BOUNDED:** Allowed `field_name` values are exactly `title`, `agency`, `canonical_id`, `canonical_url`, `publication_date`, `release_date`, `document_type`, and `authors` (`doc_pipeline/schemas/result-v1.schema.json`). If evidence implies a value outside this enum (for example, `presentation_venue` or a `page_count` claim), omit the field and note the gap — do not invent a field name.
+
+11. **MATCH THE STAGE INSTRUCTIONS:** Read the stage's `INSTRUCTIONS.md` result shape first and reproduce it exactly.
+
+12. **WRITE RESULTS AS YOU GO:** Emit each result file incrementally, before starting the next job.
+
+13. **CODE DOCUMENTS ARE SINGLE-PAGE:** `python_src` and `matlab_src` are approved registry roots, and each code file is extracted as a single-page document. Every citation must be page 1; the staged text is NFKC-normalized with whitespace collapsed to one line without indentation. Treat that formatting loss as expected, not as an extraction bug.
+
+14. **MIXED CHUNKING VERSIONS:** The corpus may mix chunking versions per document. Never assume all documents share the same chunk set, and never re-chunk or delete existing artifacts.
+
+15. **READ INSTRUCTIONS.md FIRST:** Before writing any result envelope, read the stage's `INSTRUCTIONS.md` for the exact result shape (`result` key) and the allowed metadata field enum.

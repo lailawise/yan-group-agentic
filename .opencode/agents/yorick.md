@@ -1,6 +1,6 @@
 ---
 description: Coordinates, delegates, synthesizes the workflow and its components
-mode: primary
+mode: all
 permissions:
   - action: "*"
     resource: "*"

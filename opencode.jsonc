@@ -9,8 +9,10 @@
   //},
   "experimental": {
     "todo": true,
-    "background_compaction": true,
   },
+  "instructions": [
+    ".opencode/instructions/role-routing.md"
+  ],
   "worktree": {
     "directory": "../worktrees"
   },
@@ -19,10 +21,54 @@
  // ],
   "agents": {
     "build": {
-      "mode": "all"
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "matlab_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_list_mcp_resources",
+          "resource": "matlab",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_read_mcp_resource",
+          "resource": "matlab:*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "matlab-*",
+          "effect": "allow"
+        }
+      ]
     },
     "plan": {
-      "mode": "all"
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "matlab_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_list_mcp_resources",
+          "resource": "matlab",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_read_mcp_resource",
+          "resource": "matlab:*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "matlab-*",
+          "effect": "allow"
+        }
+      ]
     },
     "maestro": {
       "description": "Code Orchestrator - coordinates, delegates, synthesizes",
@@ -32,15 +78,6 @@
       "description": "Research Orchestrator - coordinates, delegates, synthesizes",
       "mode": "primary"
     },
-    //"jal": {
-    //  "description": "Researcher + Planner - deep analysis, actionable plans",
-    //  "mode": "subagent"
-    //},
-    //"arthur": {
-    //  "description": "Implementor - writes code, runs tests, git operations",
-    //  "mode": "subagent", 
-    //  "system": "{file:~/.config/opencode/agent/arthur.md}"
-    //},
     "puck": {
       "description": "Challenger (code) - challenges assumptions and reviews code",
       "mode": "all"
@@ -61,11 +98,6 @@
       "description": "Teacher",
       "mode": "subagent"
     },
-    //"janus": {
-    //  "description": "",
-    //  "mode": "subagent",
-    //  "system": "{file:~/.config/opencode/agent/.md}"
-    //},
     "zeth": {
       "description": "Source finder and tracer",
       "mode": "subagent"
@@ -81,7 +113,6 @@
     "andrew": {
       "description": "Research synthesizer",
       "mode": "subagent"
-    },
-    
+    },  
   }
 }

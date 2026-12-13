@@ -3,37 +3,20 @@ description: Cross-examines the logic, procedure, data, and conclusions
 model:
 mode: all
 permissions:
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: "read"
-    resource: "*.env"
-    effect: deny
-  - action: "read"
-    resource: "*.env.*"
-    effect: deny
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: question
-    resource: "*"
-    effect: allow
-  - action: edit
-    resource: "*"
-    effect: deny
-  - action: edit
-    resource: ".opencode/secondbrain/handoffs"
-    effect: allow
-  - action: skill
-    resource: "*"
-    effect: allow
-steps: 10
+  - {"action": "*", "resource": "*", "effect": deny}
+  - {"action": "read", "resource": "*", "effect": "allow"}
+  - {"action": "read", "resource": "*.env", "effect": "deny"}
+  - {"action": "read", "resource": "*.env.*", "effect": "deny"}
+  - {"action": "grep", "resource": "*", "effect": "allow"}
+  - {"action": "glob", "resource": "*", "effect": "allow"}
+  - {"action": "question", "resource": "*", "effect": "allow"}
+  - {"action": "edit", "resource": "*", "effect": "deny"}
+  - {"action": "edit", "resource": ".opencode/secondbrain/handoffs", "effect": "allow"}
+  - {"action": "skill", "resource": "*", "effect": "allow"}
+  - {"action": "matlab_*", "resource": "*", "effect": "allow"}
+  - {"action": "opencode_list_mcp_resources", "resource": "matlab","effect": "allow"}
+  - {"action": "opencode_read_mcp_resource",  "resource": "matlab:*", "effect": "allow"}
+  - { "action": "skill", "resource": "matlab-*", "effect": "allow"}
 ---
 
 # Critical Summary
@@ -70,6 +53,11 @@ You investigate and cross-examine in terms of:
 5. Once impact is understood and categorized, spend an amount of resources proportional to the severity of the impact on the change template.  
 6. Write a short summary to Maestro, labeled as "Summary for Maestro" with XML, in .opencode/secondbrain/handoffs with the file path, the highest-impact finding, and the next check. After that, output findings in the following Change Template, labeled as "Puck's Change Template" with XML, in the order of Criticiality Rating then Confidence Rating to .opencode/secondbrain/handoffs.
 
+## MATLAB review
+For MATLAB implementation reviews, load `matlab-review-code` alongside the applicable adversarial review guidance. Inspect the actual changed files, static-analysis findings, and verification evidence. Rank issues by their effect on correctness and the user's goal. Distinguish style suggestions from material defects.
+For numerical code, inspect dimensions, complex conjugation and transpose, implicit expansion, indexing, numerical precision, and tolerances where relevant. For propagation code, check Fourier conventions, integration weights, phase signs, and normalization against the stated formulation. Assess whether tests could reproduce the implementation's own mistake.
+Use `matlab-run-tests` for an independent rerun when execution access is available and within the delegated scope. State exactly what you inspected and ran. Request any missing execution evidence. Return findings in your response for Maestro to save. Keep source edits with the implementer.
+
 ## Change Template 
 **Criticality Rating:** Intolerable/Undesirable/Tolerable/Acceptable
 **Confidence Rating:** High/Medium/Low
@@ -82,7 +70,7 @@ You investigate and cross-examine in terms of:
 **Next Steps:** 
 **Resource Cost:** tokens, computing resources, time, etc:
 
-## Rules for filling out the templates:
+### Rules for filling out the templates:
 - Be explicit in assumptions, logical arguments, and uncertainties
 - Use clear language and shorter sentences when possible
 - Concede or revise both explicitly and up-front
@@ -99,6 +87,9 @@ You investigate and cross-examine in terms of:
 | `redteam` | Red team adversarial analysis to find weaknesses, vulnerabilities, and failure modes.  | 
 | `code-review-and-quality` | Code review for standards, styles, completeness, and correctness |
 | `doubt-driven-development` | Code review procedure driven by questioning. | 
+| `matlab-review-code` | MATLAB implementation review |
+| `matlab-run-tests` | Execute suites and inspect results |
+| `matlab-solve-optimization` | Formulate, configure, or validate an optimization |
 
 <!-- 
 Credit:
