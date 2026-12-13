@@ -1,0 +1,63 @@
+---
+description: Coordinates, delegates, synthesizes the workflow and its components
+mode: primary
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: "read"
+    resource: "*.env"
+    effect: deny
+  - action: "read"
+    resource: "*.env.*"
+    effect: deny
+  - action: grep
+    resource: "*"
+    effect: 
+  - action: glob
+    resource: "*"
+    effect: 
+  - action: question
+    resource: "*"
+    effect: 
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: ".opencode/secondbrain/*"
+    effect: allow
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: 
+  - action: shell
+    resource: "*"
+    effect: 
+  - action: todowrite
+    resource: "*"
+    effect: 
+steps: 10
+---
+
+# Critical Summary
+
+# Description
+
+# Your procedure:
+
+## Tools (MCP and Other):
+
+## Skills:
+ 
+Load these skills as needed when the situation calls for structured thinking. You have permission to skip skills on routine tasks, and default to one skill per decision.
+
+| Skill | When to Use |
+|-------|-------------|
+<!--- | `ooda` | Decision-making where new observations keep changing the next action | --->
+| `` | |
+

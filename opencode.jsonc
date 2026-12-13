@@ -1,0 +1,118 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6.2-sol",
+  "default_agent": "maestro",
+  "snapshots": true,
+  "formatter": true,
+  "update": "auto",
+  //"commands": {
+  //},
+  "experimental": {
+    "todo": true,
+  },
+  "instructions": [
+    ".opencode/instructions/role-routing.md"
+  ],
+  "worktree": {
+    "directory": "../worktrees"
+  },
+ // "instructions": [
+ //   ".opencode/secondbrain/index.md"
+ // ],
+  "agents": {
+    "build": {
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "matlab_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_list_mcp_resources",
+          "resource": "matlab",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_read_mcp_resource",
+          "resource": "matlab:*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "matlab-*",
+          "effect": "allow"
+        }
+      ]
+    },
+    "plan": {
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "matlab_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_list_mcp_resources",
+          "resource": "matlab",
+          "effect": "allow"
+        },
+        {
+          "action": "opencode_read_mcp_resource",
+          "resource": "matlab:*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "matlab-*",
+          "effect": "allow"
+        }
+      ]
+    },
+    "maestro": {
+      "description": "Code Orchestrator - coordinates, delegates, synthesizes",
+      "mode": "primary"
+    },
+    "ren": {
+      "description": "Research Orchestrator - coordinates, delegates, synthesizes",
+      "mode": "primary"
+    },
+    "puck": {
+      "description": "Challenger (code) - challenges assumptions and reviews code",
+      "mode": "all"
+    },
+    "yorick": {
+      "description": "Challenger (research) - applies critical thinking",
+      "mode": "all"
+    },
+    "squark": {
+      "description": "Reads and retrieves",
+      "mode": "subagent"
+    },
+    "pi": {
+      "description": "Math verification",
+      "mode": "subagent"
+    },
+    "amir": {
+      "description": "Teacher",
+      "mode": "subagent"
+    },
+    "zeth": {
+      "description": "Source finder and tracer",
+      "mode": "subagent"
+    },
+    "quill": {
+      "description": "Technical writer",
+      "mode": "all"
+    },
+    "bill": {
+      "description": "Scientific writer",
+      "mode": "all"
+    },
+    "andrew": {
+      "description": "Research synthesizer",
+      "mode": "subagent"
+    },  
+  }
+}

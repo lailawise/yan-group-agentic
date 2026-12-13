@@ -1,0 +1,10 @@
+---
+name: coronagraph-derivation-audit
+description: Audit hybrid Lyot propagation, off-axis Fourier and Bessel derivations, MoM discretization, or optical performance comparisons where conventions and assumptions can change the conclusion.
+---
+# Coronagraph derivation audit
+
+1. Establish input field, optical planes, integration domains, measures and Jacobians, units, Fourier signs and prefactors, boundary conditions and symmetry. Preserve k as radial Fourier or mask coordinate and φ as angular coordinate. Define ρ and ρ′ from the supplied fields and distinguish vectors from radii. Carry the incident-wave phase for off-axis illumination. Check whether a circular pupil, radial mask, and incident field each support the invoked symmetry.
+2. Separate exact steps from approximations. Give sufficient intermediate equations to check products versus convolutions, changes of variables, phases and normalizations. For a Hankel transform or Bessel identity, identify the order, arguments and conditions that permit it. Identify the limits of scalar propagation if connecting the result to vector modeling or metasurface realization.
+3. Check dimensions and use appropriate limits such as unity focal-plane mask, zero tilt, and matched pupils with no added aberrations. Use an independent Cartesian propagation, direct quadrature, or another independent check when feasible. Describe the check as proposed when execution is unavailable. For MoM, trace basis and testing choices, local and global DOFs, quadrature, matrix assembly and mesh convergence. Record reproducibility inputs and tolerances for performed checks.
+4. Specify the reported field or intensity, plane, denominator, bandwidth and source geometry. Distinguish stellar leakage, contrast, IWA and companion throughput. Evaluate rejection alongside off-axis transmission. When auditing optimization, state variables, directions, constraints, feasibility and convergence before drawing a conclusion. Return the first consequential mismatch, affected downstream conclusions and a discriminating verification step.
